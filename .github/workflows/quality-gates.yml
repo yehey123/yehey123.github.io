@@ -10,29 +10,29 @@ permissions:
 
 jobs:
   spec-lint:
-    uses: yehey123/spec-lint/.github/workflows/spec-gate.yml@339b0deb74176b0be4ddf958cb6212159c60b1e3
+    uses: yehey123/spec-lint/.github/workflows/spec-gate.yml@01c7329578fdbf9ed1fafbc9a8e24015cf0e7f1a
 
   prose-lint:
-    uses: yehey123/prose-lint/.github/workflows/prose-gate.yml@d9e059c679b62de4fb3cf245f06ff56eb4a5d28c
+    uses: yehey123/prose-lint/.github/workflows/prose-gate.yml@062ff235e5cb9ae3d82c7dc682920ecd6093c2cf
 
   diff-guard:
-    uses: yehey123/diff-guard/.github/workflows/diff-guard.yml@09ff66c78f4c9087f058266512f5d0c78601894e
+    uses: yehey123/diff-guard/.github/workflows/diff-guard.yml@c2cad8ce7d5ad6c151ea5a00ee9aa8918dcd8d48
 
   comment-lint:
-    uses: yehey123/comment-lint/.github/workflows/comment-gate.yml@e22dec3920e5ec9b009f71a39427631322354733
+    uses: yehey123/comment-lint/.github/workflows/comment-gate.yml@69a92fce8ebe2207deeacd5afd0e3c4b44dfb42a
 
   ts-lint:
-    uses: yehey123/ts-lint/.github/workflows/ts-gate.yml@47d17842fe1af36ceeec8ffcd6150cf6e8230449
+    uses: yehey123/ts-lint/.github/workflows/ts-gate.yml@d7e61392d21dba6c361dc76a2dd7751e43d8c0a2
     with:
       working-directory: "."
 
   deploy-lint:
-    uses: yehey123/deploy-lint/.github/workflows/deploy-gate.yml@3c797de34c8ca3ec78ae17586a796c9f1aa41aa1
+    uses: yehey123/deploy-lint/.github/workflows/deploy-gate.yml@3fbeff4438164d35575b3f1db3ed919e8ac23531
     with:
       strict: true
 
   web-lint:
-    uses: yehey123/web-lint/.github/workflows/web-gate.yml@d6d5824cc37f3ac10333eb81f825cc5b06500784
+    uses: yehey123/web-lint/.github/workflows/web-gate.yml@38d464fee7936edaf9e6ee73ed2267a3d3126f23
     with:
       paths: "src"
 
@@ -51,5 +51,5 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-      - run: pip install "git+https://github.com/yehey123/web-lint.git@d6d5824cc37f3ac10333eb81f825cc5b06500784"
+      - run: pip install "git+https://github.com/yehey123/web-lint.git@38d464fee7936edaf9e6ee73ed2267a3d3126f23"
       - run: web-lint check dist --format github
