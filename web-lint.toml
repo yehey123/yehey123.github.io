@@ -1,0 +1,15 @@
+require_primary_cta = false
+nav_priority = ["Overview", "Projects", "Blog"]
+max_js_bytes = 16384
+max_css_bytes = 65536
+max_image_bytes = 256000
+forbidden_phrases = [
+  "Samsung",
+  "UP Manila",
+  "UP Diliman",
+  "University of the Philippines",
+  "Engineer II",
+  "50s -> 650ms",
+  "91.6%",
+  "90-95%",
+]
