@@ -10,29 +10,29 @@ permissions:
 
 jobs:
   spec-lint:
-    uses: yehey123/spec-lint/.github/workflows/spec-lint.yml@339b0deb74176b0be4ddf958cb6212159c60b1e3
+    uses: yehey123/spec-lint/.github/workflows/spec-gate.yml@339b0deb74176b0be4ddf958cb6212159c60b1e3
 
   prose-lint:
-    uses: yehey123/prose-lint/.github/workflows/prose-lint.yml@d9e059c679b62de4fb3cf245f06ff56eb4a5d28c
+    uses: yehey123/prose-lint/.github/workflows/prose-gate.yml@d9e059c679b62de4fb3cf245f06ff56eb4a5d28c
 
   diff-guard:
     uses: yehey123/diff-guard/.github/workflows/diff-guard.yml@09ff66c78f4c9087f058266512f5d0c78601894e
 
   comment-lint:
-    uses: yehey123/comment-lint/.github/workflows/comment-lint.yml@8f78e500697db00fc6ba7528eb35031ba72597d3
+    uses: yehey123/comment-lint/.github/workflows/comment-gate.yml@e22dec3920e5ec9b009f71a39427631322354733
 
   ts-lint:
-    uses: yehey123/ts-lint/.github/workflows/ts-lint.yml@47d17842fe1af36ceeec8ffcd6150cf6e8230449
+    uses: yehey123/ts-lint/.github/workflows/ts-gate.yml@47d17842fe1af36ceeec8ffcd6150cf6e8230449
     with:
       working-directory: "."
 
   deploy-lint:
-    uses: yehey123/deploy-lint/.github/workflows/deploy-lint.yml@3c797de34c8ca3ec78ae17586a796c9f1aa41aa1
+    uses: yehey123/deploy-lint/.github/workflows/deploy-gate.yml@3c797de34c8ca3ec78ae17586a796c9f1aa41aa1
     with:
       strict: true
 
   web-lint:
-    uses: yehey123/web-lint/.github/workflows/web-lint.yml@d636ce52a683c7e9f49a16f836fb72bfb496e304
+    uses: yehey123/web-lint/.github/workflows/web-gate.yml@d6d5824cc37f3ac10333eb81f825cc5b06500784
     with:
       paths: "src"
 
@@ -51,5 +51,5 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-      - run: pip install "git+https://github.com/yehey123/web-lint.git@d636ce52a683c7e9f49a16f836fb72bfb496e304"
+      - run: pip install "git+https://github.com/yehey123/web-lint.git@d6d5824cc37f3ac10333eb81f825cc5b06500784"
       - run: web-lint check dist --format github
