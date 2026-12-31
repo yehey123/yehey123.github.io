@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
       - run: npm ci
       - run: npm run build
-      - run: pip install "git+https://github.com/yehey123/web-lint.git@d6d5824cc37f3ac10333eb81f825cc5b06500784"
+      - run: pip install "git+https://github.com/yehey123/web-lint.git@38d464fee7936edaf9e6ee73ed2267a3d3126f23"
       - run: web-lint check dist --format github
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
