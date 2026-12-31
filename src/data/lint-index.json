@@ -1,0 +1,274 @@
+{
+  "generatedAt": "2026-12-31",
+  "linterCount": 14,
+  "ruleCount": 190,
+  "surfaceCount": 4,
+  "linters": [
+    {
+      "name": "py-lint",
+      "kind": "core",
+      "repo": "https://github.com/yehey123/py-lint",
+      "languages": [
+        "python"
+      ],
+      "surfaces": [
+        "claude-hook",
+        "agy-hook",
+        "pre-commit",
+        "gha"
+      ],
+      "summary": "Framework-agnostic Python quality gate with RulePlugin entry-point discovery and ruff orchestration.",
+      "ruleCount": 14,
+      "category": "languages"
+    },
+    {
+      "name": "py-lint-acid",
+      "kind": "plugin",
+      "repo": "https://github.com/yehey123/py-lint-acid",
+      "languages": [
+        "python",
+        "sqlalchemy",
+        "alembic",
+        "fastapi",
+        "postgres",
+        "sqlite"
+      ],
+      "surfaces": [
+        "py-lint-plugin"
+      ],
+      "summary": "SQLAlchemy, Alembic, Postgres, SQLite ACID safety and FastAPI web-DB boundary plugin for py-lint.",
+      "ruleCount": 11,
+      "category": "plugins"
+    },
+    {
+      "name": "py-lint-pydantic",
+      "kind": "plugin",
+      "repo": "https://github.com/yehey123/py-lint-pydantic",
+      "languages": [
+        "python",
+        "pydantic"
+      ],
+      "surfaces": [
+        "py-lint-plugin"
+      ],
+      "summary": "Pydantic v2 hygiene, secret masking, and boundary discipline plugin for py-lint.",
+      "ruleCount": 6,
+      "category": "plugins"
+    },
+    {
+      "name": "deploy-lint",
+      "kind": "gate",
+      "repo": "https://github.com/yehey123/deploy-lint",
+      "languages": [
+        "dockerfile",
+        "compose",
+        "nginx",
+        "github-actions",
+        "shell"
+      ],
+      "surfaces": [
+        "claude-hook",
+        "agy-hook",
+        "pre-commit",
+        "gha"
+      ],
+      "summary": "Deployment & infra gate orchestrating shellcheck, actionlint, and Docker/Compose/Nginx/GHA/Shell policies.",
+      "ruleCount": 16,
+      "category": "infra"
+    },
+    {
+      "name": "ts-lint",
+      "kind": "gate",
+      "repo": "https://github.com/yehey123/ts-lint",
+      "languages": [
+        "typescript",
+        "javascript",
+        "nextjs",
+        "react"
+      ],
+      "surfaces": [
+        "claude-hook",
+        "agy-hook",
+        "pre-commit",
+        "gha"
+      ],
+      "summary": "TypeScript / Next.js gate combining tsc, eslint, optional knip, and static XSS/secret/any checks.",
+      "ruleCount": 6,
+      "category": "languages"
+    },
+    {
+      "name": "go-lint",
+      "kind": "gate",
+      "repo": "https://github.com/yehey123/go-lint",
+      "languages": [
+        "go",
+        "sql"
+      ],
+      "surfaces": [
+        "claude-hook",
+        "agy-hook",
+        "pre-commit",
+        "gha"
+      ],
+      "summary": "Go quality gate enforcing go.md standards alongside go vet, golangci-lint, and govulncheck.",
+      "ruleCount": 7,
+      "category": "infra"
+    },
+    {
+      "name": "flutter-lint",
+      "kind": "gate",
+      "repo": "https://github.com/yehey123/flutter-lint",
+      "languages": [
+        "dart",
+        "flutter"
+      ],
+      "surfaces": [
+        "claude-hook",
+        "agy-hook",
+        "pre-commit",
+        "gha"
+      ],
+      "summary": "Flutter & Dart quality gate enforcing flutter.md standards alongside dart format and flutter analyze.",
+      "ruleCount": 7,
+      "category": "infra"
+    },
+    {
+      "name": "comment-lint",
+      "kind": "gate",
+      "repo": "https://github.com/yehey123/comment-lint",
+      "languages": [
+        "python",
+        "typescript",
+        "javascript",
+        "go",
+        "dart",
+        "shell",
+        "dockerfile",
+        "yaml",
+        "nginx",
+        "sql"
+      ],
+      "surfaces": [
+        "claude-hook",
+        "agy-hook",
+        "pre-commit",
+        "gha"
+      ],
+      "summary": "Language-agnostic lexer-backed comment linter and stripper blocking AI rationalizations and suppressions.",
+      "ruleCount": 3,
+      "category": "infra"
+    },
+    {
+      "name": "prompt-lint",
+      "kind": "gate",
+      "repo": "https://github.com/yehey123/prompt-lint",
+      "languages": [
+        "markdown",
+        "prompt"
+      ],
+      "surfaces": [
+        "claude-hook",
+        "agy-hook",
+        "pre-commit",
+        "gha"
+      ],
+      "summary": "Deterministic prompt, subagent delegation, and SKILL.md quality gate.",
+      "ruleCount": 18,
+      "category": "infra"
+    },
+    {
+      "name": "diff-guard",
+      "kind": "gate",
+      "repo": "https://github.com/yehey123/diff-guard",
+      "languages": [
+        "python",
+        "typescript",
+        "javascript",
+        "go",
+        "rust"
+      ],
+      "surfaces": [
+        "claude-hook",
+        "agy-hook",
+        "pre-commit",
+        "gha"
+      ],
+      "summary": "Git diff gate blocking debug leftovers, skipped/deleted tests, and silent error swallowing.",
+      "ruleCount": 9,
+      "category": "infra"
+    },
+    {
+      "name": "prose-lint",
+      "kind": "gate",
+      "repo": "https://github.com/yehey123/prose-lint",
+      "languages": [
+        "markdown",
+        "rst",
+        "asciidoc",
+        "text"
+      ],
+      "surfaces": [
+        "claude-hook",
+        "agy-hook",
+        "pre-commit",
+        "gha"
+      ],
+      "summary": "Technical prose gate blocking chatbot artifacts, smart quotes, heading emojis, and echo bullets.",
+      "ruleCount": 4,
+      "category": "infra"
+    },
+    {
+      "name": "lessons-lint",
+      "kind": "gate",
+      "repo": "https://github.com/yehey123/lessons-lint",
+      "languages": [
+        "markdown"
+      ],
+      "surfaces": [
+        "claude-hook",
+        "agy-hook",
+        "pre-commit",
+        "gha"
+      ],
+      "summary": "Deterministic linter, atomic ID allocator, and enforcement coverage tracker for cross-agent lessons.md.",
+      "ruleCount": 5,
+      "category": "infra"
+    },
+    {
+      "name": "web-lint",
+      "kind": "core",
+      "repo": "https://github.com/yehey123/web-lint",
+      "languages": [
+        "html",
+        "css",
+        "astro"
+      ],
+      "surfaces": [
+        "claude-hook",
+        "agy-hook",
+        "pre-commit",
+        "gha"
+      ],
+      "summary": "Web design, colour, typography, accessibility, SEO, and dist asset budget gate for HTML, CSS, and Astro.",
+      "ruleCount": 75,
+      "category": "languages"
+    },
+    {
+      "name": "spec-lint",
+      "kind": "gate",
+      "repo": "https://github.com/yehey123/spec-lint",
+      "languages": [
+        "markdown"
+      ],
+      "surfaces": [
+        "claude-hook",
+        "agy-hook",
+        "pre-commit",
+        "gha"
+      ],
+      "summary": "Requirements specification gate enforcing testable, unambiguous, and complete REQUIREMENTS.md.",
+      "ruleCount": 9,
+      "category": "infra"
+    }
+  ]
+}

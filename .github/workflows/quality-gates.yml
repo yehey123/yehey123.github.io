@@ -1,0 +1,55 @@
+name: Quality Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  spec-lint:
+    uses: yehey123/spec-lint/.github/workflows/spec-lint.yml@339b0deb74176b0be4ddf958cb6212159c60b1e3
+
+  prose-lint:
+    uses: yehey123/prose-lint/.github/workflows/prose-lint.yml@d9e059c679b62de4fb3cf245f06ff56eb4a5d28c
+
+  diff-guard:
+    uses: yehey123/diff-guard/.github/workflows/diff-guard.yml@09ff66c78f4c9087f058266512f5d0c78601894e
+
+  comment-lint:
+    uses: yehey123/comment-lint/.github/workflows/comment-lint.yml@8f78e500697db00fc6ba7528eb35031ba72597d3
+
+  ts-lint:
+    uses: yehey123/ts-lint/.github/workflows/ts-lint.yml@47d17842fe1af36ceeec8ffcd6150cf6e8230449
+    with:
+      working-directory: "."
+
+  deploy-lint:
+    uses: yehey123/deploy-lint/.github/workflows/deploy-lint.yml@3c797de34c8ca3ec78ae17586a796c9f1aa41aa1
+    with:
+      strict: true
+
+  web-lint:
+    uses: yehey123/web-lint/.github/workflows/web-lint.yml@d636ce52a683c7e9f49a16f836fb72bfb496e304
+    with:
+      paths: "src"
+
+  build-and-dist-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+      - uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/setup-python@82c7e631bb3cdc910f68e0081d67478d79c6982d
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: pip install "git+https://github.com/yehey123/web-lint.git@d636ce52a683c7e9f49a16f836fb72bfb496e304"
+      - run: web-lint check dist --format github

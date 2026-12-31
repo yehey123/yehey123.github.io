@@ -1,0 +1,119 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const giscusRepoId = import.meta.env.PUBLIC_GISCUS_REPO_ID;
+const giscusCategoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID;
+
+const blogPostingJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishedAt,
+  author: {
+    "@type": "Person",
+    name: "Greg Andrew Octa",
+  },
+};
+---
+
+<BaseLayout
+  title={`${post.data.title} — Greg Andrew Octa`}
+  description={post.data.description}
+  activeTab="blog"
+  canonicalPath={`/blog/${post.id}/`}
+  jsonLd={blogPostingJsonLd}
+>
+  <article class="prose-article">
+    <div class="back-nav">
+      <a class="url-link" href="/blog/">Back to Blog</a>
+    </div>
+    <header class="article-header">
+      <span class="post-date">{post.data.publishedAt}</span>
+      <h1>{post.data.title}</h1>
+      <p class="article-desc">{post.data.description}</p>
+    </header>
+    <div class="prose-body">
+      <Content />
+    </div>
+  </article>
+
+  {
+    giscusRepoId && giscusCategoryId && (
+      <section class="discussions-section" aria-label="Comments">
+        <script
+          src="https://giscus.app/client.js"
+          data-repo="yehey123/yehey123.github.io"
+          data-repo-id={giscusRepoId}
+          data-category="Announcements"
+          data-category-id={giscusCategoryId}
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="preferred_color_scheme"
+          data-lang="en"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async
+        />
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .prose-article {
+    max-width: 65ch;
+  }
+
+  .back-nav {
+    padding-bottom: 16px;
+  }
+
+  .article-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .article-header .post-date {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .article-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .article-desc {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .prose-body {
+    padding: 24px 0;
+  }
+
+  .discussions-section {
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+</style>

@@ -1,0 +1,29 @@
+repos:
+  - repo: https://github.com/yehey123/spec-lint
+    rev: main
+    hooks:
+      - id: spec-lint
+  - repo: https://github.com/yehey123/prose-lint
+    rev: main
+    hooks:
+      - id: prose-lint
+  - repo: https://github.com/yehey123/diff-guard
+    rev: main
+    hooks:
+      - id: diff-guard
+  - repo: https://github.com/yehey123/comment-lint
+    rev: main
+    hooks:
+      - id: comment-lint
+  - repo: https://github.com/yehey123/ts-lint
+    rev: main
+    hooks:
+      - id: ts-lint
+  - repo: https://github.com/yehey123/deploy-lint
+    rev: main
+    hooks:
+      - id: deploy-lint
+  - repo: https://github.com/yehey123/web-lint
+    rev: main
+    hooks:
+      - id: web-lint

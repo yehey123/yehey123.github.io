@@ -1,0 +1,130 @@
+---
+import "@fontsource/manrope/latin-400.css";
+import "@fontsource/manrope/latin-500.css";
+import "@fontsource/manrope/latin-600.css";
+import "@fontsource/manrope/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "@fontsource/jetbrains-mono/latin-600.css";
+import "@fontsource/jetbrains-mono/latin-700.css";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import Sidebar from "../components/Sidebar.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  activeTab: "overview" | "projects" | "blog";
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  activeTab,
+  canonicalPath = "/",
+  jsonLd,
+} = Astro.props;
+
+const siteOrigin = "https://yehey123.github.io";
+const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
+const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+
+const defaultJsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Greg Andrew Octa",
+  url: siteOrigin,
+  sameAs: [
+    "https://github.com/yehey123",
+    "https://www.linkedin.com/in/gregtastecoffee",
+  ],
+};
+
+const structuredData = JSON.stringify(jsonLd ?? defaultJsonLd);
+---
+
+<!doctype html>
+<html lang="en" data-mode="dark" data-font="manrope" data-rail="expanded">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <style is:inline>
+      [data-scroll-region="primary"] {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+    </style>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Greg Andrew Octa RSS"
+      href="/rss.xml"
+    />
+    <script type="application/ld+json" set:html={structuredData} />
+    <script is:inline>
+      (function () {
+        var r = document.documentElement;
+        try {
+          var m = localStorage.getItem("portfolio_mode");
+          if (m === "light" || m === "dark") r.setAttribute("data-mode", m);
+          var l = localStorage.getItem("portfolio_rail");
+          if (l === "compact" || l === "expanded") r.setAttribute("data-rail", l);
+        } catch (e) {}
+      })();
+    </script>
+    {
+      cfBeaconToken && (
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+        />
+      )
+    }
+  </head>
+  <body>
+    <div class="portfolio-frame">
+      <Sidebar activeTab={activeTab} />
+      <main class="main-stage" data-scroll-region="primary" style="max-width: 1440px; overflow-y: auto; overscroll-behavior: contain;">
+        <div class="stage-inner">
+          <slot />
+        </div>
+      </main>
+    </div>
+    <script is:inline>
+      (function () {
+        var r = document.documentElement;
+        var t = document.getElementById("theme-toggle-btn");
+        if (t) {
+          t.addEventListener("click", function () {
+            var next = r.getAttribute("data-mode") === "light" ? "dark" : "light";
+            r.setAttribute("data-mode", next);
+            try {
+              localStorage.setItem("portfolio_mode", next);
+            } catch (e) {}
+          });
+        }
+        var c = document.getElementById("rail-collapse-btn");
+        if (c) {
+          c.addEventListener("click", function () {
+            var next = r.getAttribute("data-rail") === "compact" ? "expanded" : "compact";
+            r.setAttribute("data-rail", next);
+            c.setAttribute("aria-expanded", next === "expanded" ? "true" : "false");
+            try {
+              localStorage.setItem("portfolio_rail", next);
+            } catch (e) {}
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

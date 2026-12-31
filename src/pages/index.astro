@@ -1,0 +1,184 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Greg Andrew Octa — Backend Engineer"
+  description="Backend engineer focused on reliable systems and practical dev tooling."
+  activeTab="overview"
+  canonicalPath="/"
+>
+  <section class="overview-hero">
+    <p class="eyebrow">Greg Andrew Octa</p>
+    <h1>Backend engineer focused on reliable systems and practical dev tooling</h1>
+    <p class="lead">
+      I build deterministic static analysis gates, transactional backend services,
+      and lightweight web tools that run without heavy runtime overhead.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="/projects/">Explore projects</a>
+      <a class="btn-secondary" href="/projects/#linter-suite">Linter suite (14)</a>
+    </div>
+  </section>
+
+  <section class="outcome-grid" aria-label="Engineering highlights">
+    <article class="card">
+      <p class="card-kicker">Python 3.11+ stdlib · 190 rules</p>
+      <h2>
+        <a
+          class="url-link"
+          href="https://github.com/yehey123/lint-index"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          lint-index
+        </a>
+      </h2>
+      <p>
+        Unified registry of 14 AST and regex quality gates running across
+        pre-commit, GitHub Actions, and editor hooks.
+      </p>
+    </article>
+
+    <article class="card">
+      <p class="card-kicker">0 ms cold start · $0</p>
+      <h2>Client-side demos</h2>
+      <p>
+        Interactive OKLCH contrast and harmony checks plus upcoming Phase-2
+        dummy-data sandboxes that run entirely in the browser.
+      </p>
+    </article>
+
+    <article class="card">
+      <p class="card-kicker">0 KB idle JS</p>
+      <h2>Static Astro + lazy giscus</h2>
+      <p>
+        Zero client framework bundles on Overview and Blog pages, with
+        GitHub Discussions loaded only when a post is opened.
+      </p>
+    </article>
+  </section>
+
+  <section class="boundary-note" aria-label="Public profile boundary">
+    <p>
+      This portfolio intentionally publishes open-source tooling, technical
+      notes, and interactive demos. Private employment history is not hosted here.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .overview-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--primary);
+  }
+
+  .overview-hero h1 {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    margin: 0;
+    color: var(--text-muted);
+    max-width: 60ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 8px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background-color: var(--surface-raised);
+    color: var(--text);
+    border: 1px solid var(--primary);
+  }
+
+  .btn-secondary {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+
+  .outcome-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 32px 0;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .card-kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .card p:last-child {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .boundary-note {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .boundary-note p {
+    margin: 0;
+  }
+
+  @media (max-width: 780px) {
+    .outcome-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

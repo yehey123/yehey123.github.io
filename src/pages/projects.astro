@@ -1,0 +1,424 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import lintIndex from "../data/lint-index.json";
+import { apps } from "../data/apps";
+---
+
+<BaseLayout
+  title="Projects — Greg Andrew Octa"
+  description="Interactive OKLCH contrast checker, 14-repo linter suite, and open-source tools."
+  activeTab="projects"
+  canonicalPath="/projects/"
+>
+  <header class="projects-header">
+    <h1>Projects</h1>
+    <p class="projects-sub">
+      Interactive browser demos, a 14-repository static analysis suite, and
+      open-source utilities.
+    </p>
+  </header>
+
+  <div class="subtab-bar" role="tablist" aria-label="Project sections">
+    <button
+      type="button"
+      class="subtab-btn"
+      role="tab"
+      aria-selected="true"
+      data-subtab="demos"
+    >
+      Interactive demos
+    </button>
+    <button
+      type="button"
+      class="subtab-btn"
+      role="tab"
+      aria-selected="false"
+      data-subtab="linter-suite"
+    >
+      Linter suite ({lintIndex.linterCount})
+    </button>
+    <button
+      type="button"
+      class="subtab-btn"
+      role="tab"
+      aria-selected="false"
+      data-subtab="apps-tools"
+    >
+      Apps &amp; tools
+    </button>
+  </div>
+
+  <section class="tab-section" data-tab-section="demos">
+    <div class="checker-card">
+      <div class="checker-top">
+        <div>
+          <h2>OKLCH Contrast &amp; Harmony Checker</h2>
+          <p class="checker-desc">
+            Live client-side evaluation of WCAG contrast, OKLCH chroma, and hue
+            harmony rules.
+          </p>
+        </div>
+        <div class="scope-group" role="group" aria-label="Theme scope">
+          <button type="button" class="pill-btn" data-scope="dark" aria-pressed="true">
+            Dark
+          </button>
+          <button type="button" class="pill-btn" data-scope="light" aria-pressed="false">
+            Light
+          </button>
+          <button type="button" class="pill-btn" data-scope="both" aria-pressed="false">
+            Both
+          </button>
+        </div>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="Color presets">
+        <button type="button" class="pill-btn" data-preset="obsidian">
+          Violet Obsidian
+        </button>
+        <button type="button" class="pill-btn" data-preset="plum">
+          Smoked Plum
+        </button>
+        <button type="button" class="pill-btn" data-preset="neon">
+          Bad Neon (Fail Demo)
+        </button>
+      </div>
+
+      <div class="checker-grid">
+        <div class="picker-col">
+          <label class="picker-row">
+            <span>Background</span>
+            <input id="oklch-bg" type="color" value="#0e0c15" />
+          </label>
+          <label class="picker-row">
+            <span>Primary</span>
+            <input id="oklch-primary" type="color" value="#c4b5fd" />
+          </label>
+          <label class="picker-row">
+            <span>Accent</span>
+            <input id="oklch-accent" type="color" value="#a78bfa" />
+          </label>
+          <label class="picker-row">
+            <span>Muted</span>
+            <input id="oklch-muted" type="color" value="#9ca3af" />
+          </label>
+        </div>
+
+        <div class="wheel-col">
+          <svg
+            id="oklch-wheel"
+            width="150"
+            height="150"
+            viewBox="0 0 150 150"
+            data-graphic="true"
+            aria-label="OKLCH hue wheel"
+          ></svg>
+        </div>
+      </div>
+
+      <ul id="oklch-rules" class="rules-list" aria-live="polite"></ul>
+    </div>
+
+    <div class="roadmap-grid">
+      <article class="card">
+        <p class="card-kicker">Phase 2 · Dummy-data sandbox</p>
+        <h3>spending-tracker</h3>
+        <p>
+          In-browser expense ledger demo with zero backend cold start and
+          deterministic category rules.
+        </p>
+      </article>
+      <article class="card">
+        <p class="card-kicker">Phase 2 · Dummy-data sandbox</p>
+        <h3>compounding_visualizer</h3>
+        <p>
+          Client-side contribution and compounding curve explorer with instant
+          parameter updates.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="tab-section" data-tab-section="linter-suite" hidden>
+    <div class="stat-strip">
+      <div class="stat-box">
+        <strong>{lintIndex.linterCount}</strong>
+        <span>Linters</span>
+      </div>
+      <div class="stat-box">
+        <strong>{lintIndex.ruleCount}</strong>
+        <span>Rules</span>
+      </div>
+      <div class="stat-box">
+        <strong>{lintIndex.surfaceCount}</strong>
+        <span>Surfaces</span>
+      </div>
+    </div>
+
+    <div class="filter-row" role="group" aria-label="Filter linters by category">
+      <button type="button" class="pill-btn" data-cat-filter="all" aria-pressed="true">
+        All ({lintIndex.linterCount})
+      </button>
+      <button type="button" class="pill-btn" data-cat-filter="languages" aria-pressed="false">
+        Languages
+      </button>
+      <button type="button" class="pill-btn" data-cat-filter="infra" aria-pressed="false">
+        Infra &amp; Hygiene
+      </button>
+      <button type="button" class="pill-btn" data-cat-filter="plugins" aria-pressed="false">
+        Plugins
+      </button>
+    </div>
+
+    <div class="linter-grid">
+      {lintIndex.linters.map((linter) => (
+        <article class="card" data-linter-card={linter.category}>
+          <div class="linter-top">
+            <h2>{linter.name}</h2>
+            <span class="rule-count">{linter.ruleCount} rules</span>
+          </div>
+          <p>{linter.summary}</p>
+          <a
+            class="url-link"
+            href={linter.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View repository
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="tab-section" data-tab-section="apps-tools" hidden>
+    <div class="linter-grid">
+      {apps.map((app) => (
+        <article class="card">
+          <h2>{app.name}</h2>
+          <p>{app.summary}</p>
+          <a
+            class="url-link"
+            href={app.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View repository
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../scripts/projects-ui.ts";
+</script>
+
+<style>
+  .projects-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .projects-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .projects-sub {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .subtab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 0 24px;
+  }
+
+  .subtab-btn,
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .subtab-btn[aria-selected="true"],
+  .pill-btn[aria-pressed="true"] {
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--border-strong);
+  }
+
+  .checker-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .checker-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .checker-top h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .checker-desc {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .scope-group,
+  .preset-row,
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .checker-grid {
+    display: grid;
+    grid-template-columns: 1fr 160px;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .picker-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .picker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 40px;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-raised);
+    border: 1px solid var(--border);
+    font-size: 0.9375rem;
+  }
+
+  .wheel-col {
+    display: flex;
+    justify-content: center;
+  }
+
+  .rules-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .roadmap-grid,
+  .linter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 24px;
+  }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding-bottom: 16px;
+  }
+
+  .stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .stat-box strong {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    color: var(--primary);
+  }
+
+  .stat-box span {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .card h2,
+  .card h3 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .card-kicker,
+  .rule-count {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .linter-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  @media (max-width: 780px) {
+    .checker-grid,
+    .roadmap-grid,
+    .linter-grid,
+    .stat-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

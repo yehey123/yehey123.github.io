@@ -1,0 +1,22 @@
+name: Uptime
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check primary site
+        run: curl -fsSI https://yehey123.github.io/
+      - name: Check Cloudflare mirror
+        if: ${{ vars.CF_MIRROR_URL != '' }}
+        env:
+          CF_MIRROR_URL: ${{ vars.CF_MIRROR_URL }}
+        run: curl -fsSI "$CF_MIRROR_URL"

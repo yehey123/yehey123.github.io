@@ -1,0 +1,145 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt),
+);
+---
+
+<BaseLayout
+  title="Blog — Greg Andrew Octa"
+  description="Technical write-ups and engineering discussions."
+  activeTab="blog"
+  canonicalPath="/blog/"
+>
+  <header class="blog-header">
+    <h1>Writing and discussions</h1>
+    <p class="blog-sub">
+      Technical notes on static analysis, backend reliability, and web tooling.
+    </p>
+  </header>
+
+  {
+    posts.length === 0 ? (
+      <section class="empty-state" aria-label="No published posts yet">
+        <h2>No published posts yet</h2>
+        <p>
+          Technical write-ups publish as Markdown in Git with lazy giscus
+          Discussions. Until the first post lands, you can follow the feed or
+          join the repository discussions directly.
+        </p>
+        <div class="empty-links">
+          <a
+            class="url-link"
+            href="https://github.com/yehey123/yehey123.github.io/discussions"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Discussions
+          </a>
+          <a class="url-link" href="/rss.xml">
+            RSS feed (/rss.xml)
+          </a>
+        </div>
+      </section>
+    ) : (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li class="post-item">
+            <span class="post-date">{post.data.publishedAt}</span>
+            <h2>
+              <a class="url-link" href={`/blog/${post.id}/`}>
+                {post.data.title}
+              </a>
+            </h2>
+            <p>{post.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .blog-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .blog-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .blog-sub {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .empty-state h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .empty-state p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .empty-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .post-list {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .post-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .post-item .post-date {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .post-item h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .post-item p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+</style>
